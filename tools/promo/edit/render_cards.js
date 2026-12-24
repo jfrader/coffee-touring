@@ -5,7 +5,7 @@
 const {chromium} = require('playwright');
 const fs = require('fs');
 
-const OUT = process.env.PROMO_OUT || '/tmp/opencode/pc-promo';
+const OUT = process.env.PROMO_OUT || `${process.env.TMPDIR || '/tmp'}/pc-promo`;
 const FPS = 30;
 const VIEWPORT = {width: 1920, height: 1080};
 const END_CARD_SECONDS = 5.6;

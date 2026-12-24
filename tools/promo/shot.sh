@@ -5,7 +5,7 @@
 set -Euo pipefail
 readonly KIT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 readonly ROOT="$(git -C "$KIT" rev-parse --show-toplevel)"
-readonly PROMO_OUT="${PROMO_OUT:-/tmp/opencode/pc-promo}"
+readonly PROMO_OUT="${PROMO_OUT:-${TMPDIR:-/tmp}/pc-promo}"
 readonly FPS=30
 name="$1"; display="$2"; shift 2
 out="$PROMO_OUT/shots/$name"

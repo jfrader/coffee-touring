@@ -6,7 +6,7 @@
 set -Euo pipefail
 readonly KIT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 readonly ROOT="$(git -C "$KIT" rev-parse --show-toplevel)"
-readonly PROMO_OUT="${PROMO_OUT:-/tmp/opencode/pc-promo}"
+readonly PROMO_OUT="${PROMO_OUT:-${TMPDIR:-/tmp}/pc-promo}"
 name="$1"; shift
 export XDG_DATA_HOME="$PROMO_OUT/data/bench-$name"
 rm -rf "$XDG_DATA_HOME"; mkdir -p "$XDG_DATA_HOME"

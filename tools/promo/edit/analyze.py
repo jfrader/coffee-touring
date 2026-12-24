@@ -12,7 +12,7 @@ import argparse, json, os, subprocess
 import numpy as np
 import librosa
 
-OUT = os.environ.get("PROMO_OUT", "/tmp/opencode/pc-promo")
+OUT = os.environ.get("PROMO_OUT", os.path.join(os.environ.get("TMPDIR") or "/tmp", "pc-promo"))
 SHOTS = f"{OUT}/shots"
 RACE_TAKES = ["kitchen", "workshop", "office", "reverse", "strip", "drift"]
 # HUD race clock digits at 2560x1440 (top-right plate).
