@@ -17,22 +17,22 @@ cd tools/promo/edit && npm install && npx playwright install chromium
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
-Everything is written under `$PROMO_OUT` (default `/tmp/opencode/pc-promo`).
+Everything is written under `$PROMO_OUT` (default `${TMPDIR:-/tmp}/pc-promo`).
 A full capture takes about 25 GB of PNG frames there.
 
 ## Make one
 
 ```bash
 # 1. Capture worktree (detached, autoload + 2560x1440 window + Gamestruments).
-tools/promo/setup_capture_worktree.sh /tmp/opencode/pc-capture origin/dev
+tools/promo/setup_capture_worktree.sh ${TMPDIR:-/tmp}/pc-capture origin/dev
 
 # 2. Record every take, three at a time (about 45 minutes).
-/tmp/opencode/pc-capture/tools/promo/capture_all.sh
+${TMPDIR:-/tmp}/pc-capture/tools/promo/capture_all.sh
 
 # 3. Circuit routes and cars for the two walls (seconds each).
-cd /tmp/opencode/pc-capture
-PROMO_OUT=/tmp/opencode/pc-promo godot --path . --headless --script res://tools/promo/export_routes.gd
-PROMO_OUT=/tmp/opencode/pc-promo godot --path . --headless --script res://tools/promo/export_cars.gd
+cd ${TMPDIR:-/tmp}/pc-capture
+PROMO_OUT=${TMPDIR:-/tmp}/pc-promo godot --path . --headless --script res://tools/promo/export_routes.gd
+PROMO_OUT=${TMPDIR:-/tmp}/pc-promo godot --path . --headless --script res://tools/promo/export_cars.gd
 
 # 4. Tempo, downbeat and race-start frames; contact sheets for picking shots.
 cd tools/promo/edit && .venv/bin/python analyze.py
@@ -81,7 +81,7 @@ line. Run variants in parallel and compare progress (`prog`), position, drift
 and boost seconds and hits:
 
 ```bash
-cd /tmp/opencode/pc-capture
+cd ${TMPDIR:-/tmp}/pc-capture
 tools/promo/bench.sh base --theme=kitchen --seed=274524 --difficulty=sunday_drive &
 tools/promo/bench.sh boss --theme=kitchen --seed=274524 --difficulty=sunday_drive --boss=1 &
 tools/promo/bench.sh long --theme=kitchen --seed=274524 --difficulty=sunday_drive --boss=1 --b-hold=0.3 &

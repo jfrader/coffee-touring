@@ -8,7 +8,7 @@ contact sheets in $PROMO_OUT/sheets.
 """
 import json, os, subprocess, sys
 
-ROOT = os.environ.get("PROMO_OUT", "/tmp/opencode/pc-promo")
+ROOT = os.environ.get("PROMO_OUT", os.path.join(os.environ.get("TMPDIR") or "/tmp", "pc-promo"))
 SHOTS = f"{ROOT}/shots"
 CARDS = f"{ROOT}/cards"
 WORK = f"{ROOT}/build"
