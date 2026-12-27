@@ -322,9 +322,9 @@ native templates and prints the `GODOT_BIN` and `XDG_DATA_HOME` environment
 values to export. Check host load before interpreting wall-clock tests and
 keep graphical QA separate from the full gate.
 
-The manually dispatched `Release gates` workflow runs the same gate on a
-GitHub-hosted runner with read-only repository permissions. It builds
-candidates, not published releases.
+The `Release gates` workflow runs on same-repository `dev` → `main`
+promotion PRs on GitHub-hosted Ubuntu, with read-only
+repository permissions. It builds candidates, not published releases.
 
 ```bash
 ./tools/build_release.sh /absolute/path/to/coffee-touring-release
