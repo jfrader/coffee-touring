@@ -81,8 +81,7 @@ physics/assist limits fixed; generated-layout changes may change race results.
 ## Branches and verification
 
 - Feature branches PR into `dev`; run the full local gate before merging.
-- Automatic verification/artifact CI is paused while this project has no
-  automatic delivery. `Release gates` remains available by manual dispatch.
+- `Release gates` runs automatically on GitHub-hosted runners for same-repository `dev` → `main` promotion PRs only. It builds candidates without publishing them.
 - Release commands and verification limits: `docs/phase-1-release.md`,
   **Exact Release Commands**. Preserve all source, package and manual QA gates.
 - `main` is the shipping branch; it only receives promotions from `dev`.
